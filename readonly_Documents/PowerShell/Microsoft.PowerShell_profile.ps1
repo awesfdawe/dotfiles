@@ -1,8 +1,11 @@
 # Modules
-Import-Module CompletionPredictor -ErrorAction SilentlyContinue
-Import-Module Terminal-Icons -ErrorAction SilentlyContinue
-Import-Module scoop-completion -ErrorAction SilentlyContinue
-Import-Module posh-git -ErrorAction SilentlyContinue
+Import-Module CompletionPredictor
+Import-Module Terminal-Icons
+Import-Module scoop-completion
+Import-Module posh-git
+
+# Scoop search hook
+&scoop-search --hook | Invoke-Expression
 
 # PSReadLine
 Set-PSReadLineOption -PredictionSource HistoryAndPlugin
@@ -15,6 +18,7 @@ Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
 # StarShip prompt
 &starship init powershell | Invoke-Expression
 
+# Color scheme system switch
 $global:CurrentTerminalTheme = $null
 
 $global:Catppuccin = @{
@@ -88,8 +92,3 @@ Set-Alias -Name grep -Value Select-String
 
 ## git
 function g { git @args }
-
-# Scoop search hook
-if (Get-Command scoop-search -ErrorAction SilentlyContinue) {
-    &scoop-search --hook | Invoke-Expression
-}
